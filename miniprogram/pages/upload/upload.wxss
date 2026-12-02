@@ -1,0 +1,98 @@
+.title {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.title.fail {
+  color: #d54941;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20rpx 0;
+}
+
+.picker {
+  background: #f5f6f8;
+  border-radius: 10rpx;
+  padding: 16rpx 24rpx;
+  font-size: 26rpx;
+}
+
+.pass-box {
+  display: flex;
+  align-items: center;
+  background: #f5f6f8;
+  border-radius: 10rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+}
+
+.pass-input {
+  width: 100rpx;
+  text-align: center;
+}
+
+.kv {
+  font-size: 26rpx;
+  margin-bottom: 10rpx;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 10rpx 0 20rpx;
+}
+
+.photo-item {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  margin: 0 16rpx 16rpx 0;
+}
+
+.photo {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 10rpx;
+}
+
+.photo-del {
+  position: absolute;
+  top: -12rpx;
+  right: -12rpx;
+  width: 40rpx;
+  height: 40rpx;
+  line-height: 36rpx;
+  text-align: center;
+  background: #d54941;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 28rpx;
+}
+
+.photo-add {
+  width: 160rpx;
+  height: 160rpx;
+  line-height: 152rpx;
+  text-align: center;
+  background: #f5f6f8;
+  border: 2rpx dashed #c3c9d1;
+  border-radius: 10rpx;
+  color: #8a919e;
+  font-size: 60rpx;
+}
+
+.tip {
+  margin-top: 16rpx;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 8rpx;
+}

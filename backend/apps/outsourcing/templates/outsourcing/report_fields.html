@@ -1,0 +1,5 @@
+{% for group in report.field_groups %}{% for fields in group.rows %}
+<tr>{% if forloop.first %}<th rowspan="{{ group.rows|length }}">{{ group.label }}</th>{% endif %}
+{% for field in fields %}<th>{{ field.label }}</th><td style="white-space:pre-line">{{ field.value }}</td>{% endfor %}
+{% if fields|length == 1 %}<td colspan="2"></td>{% endif %}</tr>
+{% endfor %}{% endfor %}

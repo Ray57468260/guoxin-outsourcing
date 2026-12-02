@@ -1,0 +1,286 @@
+<view class="admin-screen">
+  <view class="error-banner" wx:if="{{error}}">
+    <view class="error-dot">!</view>
+    <view class="error-text">{{error}}</view>
+  </view>
+
+  <view class="auth-card" wx:if="{{!user}}">
+    <view class="brand-eyebrow">国芯超高纯（江苏）材料有限公司</view>
+    <view class="auth-title">加工审核管理</view>
+    <view class="auth-subtitle">请使用平台管理员账号登录，识别并核对现场加工上报记录。</view>
+    <view class="form-group">
+      <view class="form-label">管理员账号</view>
+      <input class="form-input" placeholder="请输入平台管理员账号" placeholder-class="input-placeholder" value="{{username}}" data-key="username" bindinput="input" disabled="{{busy}}" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">登录密码</view>
+      <input class="form-input" placeholder="请输入密码" placeholder-class="input-placeholder" password value="{{password}}" data-key="password" bindinput="input" disabled="{{busy}}" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">图形验证码</view>
+      <view class="captcha-row">
+        <input class="form-input captcha-input" placeholder="输入图中字符" placeholder-class="input-placeholder" value="{{captchaAnswer}}" data-key="captchaAnswer" bindinput="input" maxlength="5" disabled="{{busy}}" />
+        <button class="captcha-button" bindtap="refreshCaptcha" disabled="{{busy}}" aria-label="更换验证码">
+          <image wx:if="{{captchaImage}}" class="captcha-image" src="{{captchaImage}}" mode="aspectFit" binderror="captchaImageError" />
+          <text wx:else>{{busy ? '加载中…' : '点击加载'}}</text>
+        </button>
+      </view>
+      <view class="captcha-hint">不区分大小写 · 点击图片换一张</view>
+    </view>
+    <button class="admin-button btn-primary btn-block" bindtap="login" loading="{{busy}}" disabled="{{busy || !username || !password || !captchaId || !captchaAnswer}}">登录管理端</button>
+  </view>
+
+  <view class="auth-card" wx:elif="{{passwordRequired}}">
+    <view class="brand-eyebrow">账号安全设置</view>
+    <view class="auth-title">请先修改初始密码</view>
+    <view class="auth-subtitle">首次登录管理端须更新初始密码后方可进入审核列表。</view>
+    <view class="form-group">
+      <view class="form-label">当前密码</view>
+      <input class="form-input" placeholder="请输入当前密码" placeholder-class="input-placeholder" password value="{{currentPassword}}" data-key="currentPassword" bindinput="input" disabled="{{busy}}" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">新密码</view>
+      <input class="form-input" placeholder="请输入新密码" placeholder-class="input-placeholder" password value="{{newPassword}}" data-key="newPassword" bindinput="input" disabled="{{busy}}" />
+    </view>
+    <button class="admin-button btn-primary btn-block" bindtap="changePassword" loading="{{busy}}" disabled="{{busy}}">修改密码</button>
+  </view>
+
+  <block wx:elif="{{review}}">
+    <view class="detail-topbar">
+      <button class="topbar-back" bindtap="back" disabled="{{busy}}">‹ 返回材料加工</button>
+      <button class="toolbar-btn" bindtap="reloadReview" disabled="{{busy}}">刷新数据</button>
+    </view>
+
+    <view class="panel summary-card">
+      <view class="summary-head">
+        <view class="summary-code-wrap">
+          <view class="summary-eyebrow">材料编号</view>
+          <view class="summary-code">{{review.material_code}}</view>
+        </view>
+        <view class="status-pill {{review.confirmed ? 'status-confirmed' : (review.can_confirm ? 'status-pending' : 'status-changed')}}">
+          <text class="status-dot"></text>
+          <text>{{review.statusText}}</text>
+        </view>
+      </view>
+
+      <view class="process-banner">
+        <text class="process-banner-tag">所属工序</text>
+        <text class="process-banner-name">{{review.label}}</text>
+      </view>
+
+      <view class="meta-grid">
+        <view class="meta-cell">
+          <view class="meta-label">委外单号</view>
+          <view class="meta-value">{{review.order_code || '—'}}</view>
+        </view>
+        <view class="meta-cell">
+          <view class="meta-label">当前加工厂</view>
+          <view class="meta-value">{{review.factory || '未分派'}}</view>
+        </view>
+        <view class="meta-cell">
+          <view class="meta-label">本次投入重量</view>
+          <view class="meta-value">{{review.input_weight ? review.input_weight + ' kg' : '未记录'}}</view>
+        </view>
+        <view class="meta-cell">
+          <view class="meta-label">照片识别进度</view>
+          <view class="meta-value">{{review.recognizedCount || 0}} / {{review.photos.length}} 张已识别</view>
+        </view>
+      </view>
+
+      <view wx:if="{{review.confirm_block_reason}}" class="precondition-tip">{{review.confirm_block_reason}}</view>
+      <button class="admin-button btn-secondary btn-block" bindtap="editProcess" disabled="{{busy}}">编辑加工资料</button>
+      <view class="ai-action-box" wx:if="{{!review.readOnly && review.pendingCount}}">
+        <view class="ai-action-tip">先查看下方现场原图，再使用 AI 提取草稿并逐项核对。</view>
+        <button class="admin-button ai-btn btn-block" bindtap="recognize" loading="{{busy}}" disabled="{{busy}}">✦ AI 看图识别</button>
+      </view>
+    </view>
+
+    <view class="panel gallery-card">
+      <view class="section-header">
+        <view class="section-title">现场上报原图</view>
+        <view class="section-caption">共 {{review.photos.length}} 次采集 · 点击原图可全屏缩放</view>
+      </view>
+
+      <view class="photo-card-list">
+        <view class="photo-record" wx:for="{{review.photos}}" wx:key="capture_id" wx:for-item="photo">
+          <view class="photo-record-head">
+            <view class="photo-index-badge">上报照片 {{index + 1}}</view>
+            <view class="photo-rec-status {{photo.recognized ? 'photo-rec-done' : 'photo-rec-wait'}}">
+              {{photo.recognized ? '已提取识别草稿' : '尚未识别'}}
+            </view>
+          </view>
+          <view class="photo-stage" wx:if="{{photo.paths && photo.paths.length}}">
+            <image wx:for="{{photo.paths}}" wx:key="*this" class="photo-preview" src="{{item}}" mode="aspectFit" data-path="{{item}}" bindtap="preview" />
+          </view>
+          <view wx:else class="photo-loading">正在加载原图，若长时间未显示请点击右上角「刷新数据」。</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="panel verify-card">
+      <view wx:if="{{review.upload_group}}" class="section-caption">本工序累计 {{review.batch_progress.completed_quantity}} / {{review.batch_progress.target_quantity || '待核对'}} 根，下方填写本次加工数量。</view>
+      <view wx:if="{{review.upload_group && !review.batch_progress.target_quantity}}" class="field-item">
+        <view class="field-label">本材料工序总根数</view>
+        <input class="form-input" value="{{review.target_quantity}}" data-key="target_quantity" bindinput="reviewInput" disabled="{{busy || review.readOnly}}" />
+      </view>
+      <view class="section-header">
+        <view class="section-title">表格内容人工核对</view>
+        <view class="section-caption">左栏为 AI 草稿及来源，右栏为最终入账值</view>
+      </view>
+
+      <view class="warning-list" wx:if="{{review.warnings && review.warnings.length}}">
+        <view class="warning-item" wx:for="{{review.warnings}}" wx:key="*this">
+          <text class="warning-icon">⚠</text>
+          <text class="warning-text">{{item}}</text>
+        </view>
+      </view>
+
+      <view class="comparison-heading">
+        <view class="comparison-heading-cell">AI 识别值（草稿）</view>
+        <view class="comparison-heading-cell verified-heading">人工核实值（入账）</view>
+      </view>
+
+      <view class="field-item" wx:for="{{review.fields}}" wx:key="key">
+        <view class="field-head">
+          <view class="field-label">{{item.label}}</view>
+          <view wx:if="{{item.recognizedValues.length > 1}}" class="conflict-tag">多图数值不同，请核对</view>
+        </view>
+        <view class="comparison-row">
+          <view class="recognized-cell">
+            <view wx:for="{{item.recognizedValues}}" wx:for-item="reading" wx:key="value" class="recognized-reading">
+              <view class="reading-val">{{reading.value}}</view>
+              <view class="reading-source">{{reading.source}}</view>
+            </view>
+            <view wx:if="{{!item.recognizedValues.length}}" class="reading-empty">未识别</view>
+          </view>
+          <view class="verified-cell">
+            <input class="form-input review-input" value="{{item.value}}" placeholder="未记录可留空" placeholder-class="input-placeholder" data-index="{{index}}" bindinput="fieldInput" disabled="{{busy || review.readOnly}}" />
+          </view>
+        </view>
+      </view>
+
+      <view class="field-item">
+        <view class="field-head">
+          <view class="field-label"><text wx:if="{{!review.upload_group}}" class="required-mark">*</text>本次产出重量（kg）</view>
+          <view wx:if="{{review.recognizedWeights.length > 1}}" class="conflict-tag">多图数值不同，请核对</view>
+        </view>
+        <view class="comparison-row">
+          <view class="recognized-cell">
+            <view wx:for="{{review.recognizedWeights}}" wx:for-item="reading" wx:key="value" class="recognized-reading">
+              <view class="reading-val">{{reading.value}}</view>
+              <view class="reading-source">{{reading.source}}</view>
+            </view>
+            <view wx:if="{{!review.recognizedWeights.length}}" class="reading-empty">未识别</view>
+          </view>
+          <view class="verified-cell">
+            <input class="form-input review-input" type="digit" value="{{review.output_weight}}" placeholder="请输入核实重量" placeholder-class="input-placeholder" data-key="output_weight" bindinput="reviewInput" disabled="{{busy || review.readOnly}}" />
+          </view>
+        </view>
+      </view>
+
+      <view class="field-item field-item-last">
+        <view class="field-head">
+          <view class="field-label"><text class="required-mark">*</text>实际加工日期</view>
+        </view>
+        <view class="comparison-row">
+          <view class="recognized-cell">
+            <view wx:for="{{review.recognizedDates}}" wx:for-item="reading" wx:key="value" class="recognized-reading">
+              <view class="reading-val">{{reading.value}}</view>
+              <view class="reading-source">{{reading.source}}</view>
+            </view>
+            <view wx:if="{{!review.recognizedDates.length}}" class="reading-empty">未识别</view>
+          </view>
+          <view class="verified-cell">
+            <picker mode="date" value="{{review.performedDate || review.maxDate}}" end="{{review.maxDate}}" bindchange="setPerformedDate" disabled="{{busy || review.readOnly}}">
+              <view class="picker-value {{!review.performedDate ? 'picker-placeholder' : ''}}">
+                <text>{{review.performedDate || '请选择日期'}}</text>
+                <text class="picker-arrow">▾</text>
+              </view>
+            </picker>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="panel confirm-panel">
+      <view wx:if="{{review.confirmed}}" class="confirmed-banner">
+        <text class="confirmed-icon">✓</text>
+        <text>已确认入账，该材料工序进度已更新。</text>
+      </view>
+      <block wx:elif="{{!review.readOnly}}">
+        <view wx:if="{{!review.can_confirm}}" class="precondition-tip">
+          {{review.confirm_block_reason || '审核状态已变化，请刷新数据后查看。'}}
+        </view>
+        <checkbox-group bindchange="check">
+          <label class="confirm-check-row {{(!review.can_confirm || busy) ? 'confirm-check-disabled' : ''}}">
+            <checkbox value="confirmed" color="#1f6feb" checked="{{checked}}" disabled="{{busy || !review.can_confirm}}" />
+            <text class="confirm-check-label">我已逐项核对现场原图与表格内容，确认真实无误</text>
+          </label>
+        </checkbox-group>
+        <button class="admin-button btn-primary btn-block" bindtap="confirm" disabled="{{busy || !checked || !review.can_confirm}}">{{review.upload_group ? '确认本次加工入账' : '确认并进入下一工序'}}</button>
+      </block>
+      <block wx:if="{{review.readOnly}}">
+        <view wx:if="{{review.confirm_block_reason}}" class="precondition-tip">{{review.confirm_block_reason}}</view>
+        <button class="admin-button btn-primary btn-block" bindtap="editProcess" disabled="{{busy}}">编辑加工资料</button>
+      </block>
+      <button class="admin-button btn-secondary btn-block" bindtap="back" disabled="{{busy}}">返回材料加工</button>
+    </view>
+  </block>
+
+  <block wx:elif="{{material}}">
+    <view class="detail-topbar">
+      <button class="topbar-back" bindtap="backMaterials" disabled="{{busy}}">‹ 返回订单 / 工序 / 材料</button>
+      <button class="toolbar-btn" bindtap="refresh" disabled="{{busy}}">刷新数据</button>
+    </view>
+    <view class="panel">
+      <view class="section-title">{{material.material_code}}</view>
+      <view class="section-caption">委外单 {{material.order_code}} · 已完成 {{material.completed_steps}} / {{material.route.length}} 道</view>
+      <button class="toolbar-btn" bindtap="adjustProgress" disabled="{{busy}}">调试：调整进度</button>
+    </view>
+    <view class="section-header"><view class="section-title">全部加工记录</view></view>
+    <view class="queue-card {{item.sequence === selectedSequence ? 'selected-processing' : ''}}" wx:for="{{material.route}}" wx:key="sequence">
+      <view class="queue-card-top"><view class="section-title">{{item.label}}</view><view class="status-pill {{item.status === '已完成' ? 'status-confirmed' : 'status-pending'}}">{{item.status}}</view></view>
+      <view class="section-caption">加工厂：{{item.factory}} · {{item.photo_count}} 张照片</view>
+      <view wx:if="{{item.actual_completed}}" class="section-caption">加工日期：{{item.performed_at}} · 产出：{{item.output_weight === null ? '未记录' : item.output_weight + ' kg'}}</view>
+      <button class="admin-button btn-secondary btn-block" data-sequence="{{item.sequence}}" bindtap="openStep" disabled="{{busy}}">{{item.status === '待审核' ? '查看加工照片并审核' : '查看加工资料'}}</button>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="console-header">
+      <view class="console-top">
+        <view class="console-title-group"><view class="console-eyebrow">国芯超高纯 · 委外管理端</view><view class="console-title">订单加工管理</view></view>
+        <view class="console-actions"><button class="toolbar-btn" bindtap="refresh" disabled="{{busy}}">刷新</button><button class="toolbar-btn toolbar-btn-ghost" bindtap="logout" disabled="{{busy}}">退出</button></view>
+      </view>
+      <view class="console-subbar"><text class="console-subtitle">订单 → 固定工序 → 材料加工 · 待审核优先</text></view>
+      <button class="admin-button btn-primary btn-block scan-material-button" bindtap="scanMaterial" disabled="{{busy}}">扫码查看材料</button>
+    </view>
+    <view class="empty-state" wx:if="{{!items.length}}"><view class="empty-title">暂无委外订单</view><view class="empty-desc">订单建立后即在这里显示，无需等待工人上传。</view></view>
+    <view class="queue-list" wx:else>
+      <view class="queue-card order-card" wx:for="{{items}}" wx:for-item="order" wx:key="id">
+        <view class="tree-heading" data-id="{{order.id}}" bindtap="toggleOrder">
+          <view class="tree-title"><view class="summary-eyebrow">订单</view><view class="queue-material-code">{{order.code}}</view></view>
+          <text class="tree-arrow">{{order.expanded ? '▾' : '›'}}</text>
+        </view>
+        <view class="queue-chips"><view class="chip chip-process">{{order.stepCount}} 道固定工序</view><view class="chip">{{order.count}} 件材料 · {{order.completedCount}} 件完工</view><view wx:if="{{order.pendingCount}}" class="chip chip-process">{{order.pendingCount}} 项待审核</view></view>
+        <block wx:if="{{order.expanded}}">
+          <view wx:if="{{!order.steps.length}}" class="tree-empty">该订单尚无工序。</view>
+          <view class="process-branch" wx:for="{{order.steps}}" wx:for-item="step" wx:key="id">
+            <view class="tree-heading" data-id="{{step.id}}" bindtap="toggleStep">
+              <view class="tree-title"><view class="section-title">{{step.label}}</view><view class="section-caption">{{step.factory}} · {{step.completedCount}} / {{step.count}} 件已加工<text wx:if="{{step.pendingCount}}"> · {{step.pendingCount}} 项待审核</text></view></view>
+              <text class="tree-arrow">{{step.expanded ? '▾' : '›'}}</text>
+            </view>
+            <block wx:if="{{step.expanded}}">
+              <view wx:if="{{!step.materials.length}}" class="tree-empty">该订单尚无材料。</view>
+              <view class="material-branch" wx:for="{{step.materials}}" wx:for-item="entry" wx:key="id" data-id="{{entry.id}}" data-sequence="{{step.sequence}}" bindtap="openMaterial">
+                <view class="queue-card-top"><view class="material-code">{{entry.material_code}}</view><view class="status-pill {{entry.status === '已完成' ? 'status-confirmed' : (entry.status === '待审核' ? 'status-pending' : 'status-changed')}}">{{entry.status}}</view></view>
+                <view class="section-caption">{{entry.photo_count}} 张加工照片<text wx:if="{{entry.actual_completed}}"> · {{entry.performed_at}} · {{entry.output_weight === '' ? '重量未记录' : entry.output_weight + ' kg'}}</text></view>
+                <view class="material-open">查看材料加工 ›</view>
+              </view>
+            </block>
+          </view>
+        </block>
+      </view>
+    </view>
+    <view class="pagination-bar" wx:if="{{page > 1 || hasMore}}"><button class="page-btn" bindtap="previous" disabled="{{busy || page <= 1}}">上一页</button><view class="page-indicator">第 {{page}} 页</view><button class="page-btn" bindtap="next" disabled="{{busy || !hasMore}}">下一页</button></view>
+  </block>
+</view>

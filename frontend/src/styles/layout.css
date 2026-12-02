@@ -1,0 +1,306 @@
+/* ==========================================================================
+   1. 顶部页面加载进度条
+   ========================================================================== */
+.console-loading-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 3001;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.console-loading-bar.is-visible {
+  opacity: 1;
+}
+
+.console-loading-bar__inner {
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 50%;
+  background: var(--brand);
+  transition: transform 0.2s ease;
+}
+
+/* ==========================================================================
+   2. 企业 OA 顶部导航与侧边栏骨架
+   ========================================================================== */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 3002;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #1f2329;
+  color: #fff;
+  font-size: 12px;
+  text-decoration: none;
+  transform: translateY(-150%);
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.console-layout {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.console-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--header-height);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+
+.console-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.console-mobile-toggle {
+  display: none !important;
+  color: #4e5969 !important;
+  font-size: 18px !important;
+}
+
+.console-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #1f2329;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.console-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.console-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2329;
+}
+
+.console-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.console-business-selector {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 6px;
+  background: #f2f3f5;
+}
+
+.console-selector-label {
+  display: none;
+}
+
+.console-module-pills {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.console-module-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 5px;
+  color: #4e5969;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.console-module-pill:hover {
+  color: #1f2329;
+}
+
+.console-module-pill.is-active {
+  background: #ffffff;
+  color: var(--brand);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(31, 35, 41, 0.06);
+}
+
+.console-topbar-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.console-topbar .console-account-button {
+  color: #4e5969 !important;
+  font-weight: 500;
+}
+
+.console-topbar .console-account-button:hover {
+  color: #1f2329 !important;
+  background: #f2f3f5 !important;
+}
+
+.console-company-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-left: 1px solid var(--line);
+  color: #86909c;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.console-company-badge .el-icon {
+  color: #86909c;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   3. 主体区与左侧导航栏
+   ========================================================================== */
+.console-body {
+  margin-top: var(--header-height);
+  min-height: calc(100vh - var(--header-height));
+}
+
+.console-sidebar {
+  position: fixed;
+  top: var(--header-height);
+  bottom: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  z-index: 900;
+  background: #ffffff;
+  border-right: 1px solid var(--line);
+}
+
+.console-body.has-sidebar .console-main {
+  margin-left: var(--sidebar-width);
+}
+
+.console-navigation {
+  height: 100%;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.console-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+}
+
+.console-nav-card {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  color: #4e5969;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+
+.console-nav-card:hover {
+  background: #f2f3f5;
+  color: #1f2329;
+}
+
+.console-nav-card.is-active {
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 500;
+}
+
+.console-nav-card:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+.console-nav-icon {
+  width: 18px;
+  height: 18px;
+  color: #646a73;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.console-nav-card:hover .console-nav-icon {
+  color: #1f2329;
+}
+
+.console-nav-card.is-active .console-nav-icon {
+  color: var(--brand);
+}
+
+.console-nav-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.console-nav-arrow {
+  display: none !important;
+}
+
+.console-nav-footer {
+  margin-top: 8px;
+  padding: 10px 12px 2px;
+  border-top: 1px solid #f2f3f5;
+  color: #86909c;
+  font-size: 11.5px;
+}
+
+.navigation-backdrop {
+  display: none;
+}

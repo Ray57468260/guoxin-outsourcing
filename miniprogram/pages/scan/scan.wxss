@@ -1,0 +1,41 @@
+.title {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+}
+
+.server-input {
+  background: #f5f6f8;
+  border-radius: 10rpx;
+  padding: 16rpx 20rpx;
+  margin-bottom: 20rpx;
+  font-size: 26rpx;
+}
+
+.tip {
+  margin-top: 16rpx;
+  line-height: 1.6;
+}
+
+.divider {
+  height: 2rpx;
+  background: #eef0f3;
+  margin: 28rpx 0;
+}
+
+.btn-plain { margin-top: 8rpx; }
+.admin-entry { width: 100% !important; border-radius: 999rpx; white-space: nowrap; }
+
+.scan-home { min-height: 58vh; display: flex; align-items: center; justify-content: center; padding: 40rpx 32rpx; box-sizing: border-box; }
+.scan-home .camera-button { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; max-width: none; margin: 0; padding: 56rpx 0; border: 0; border-radius: 32rpx; background: transparent; line-height: 1.5; }
+.scan-home .camera-button::after { border: 0; }
+.camera-circle { position: relative; width: 300rpx; height: 300rpx; border-radius: 50%; background: #e5efff; }
+.camera-body { position: absolute; left: 62rpx; top: 100rpx; width: 176rpx; height: 124rpx; border-radius: 25rpx; background: #246ee8; }
+.camera-top { position: absolute; left: 112rpx; top: 76rpx; width: 76rpx; height: 42rpx; border-radius: 14rpx 14rpx 0 0; background: #246ee8; }
+.camera-lens { position: absolute; left: 53rpx; top: 27rpx; width: 70rpx; height: 70rpx; box-sizing: border-box; border: 9rpx solid #fff; border-radius: 50%; }
+.camera-flash { position: absolute; right: 17rpx; top: 16rpx; width: 13rpx; height: 13rpx; border-radius: 50%; background: #fff; }
+.camera-label { margin-top: 40rpx; font-size: 38rpx; font-weight: 600; color: #24354c; letter-spacing: 3rpx; }
+.scan-home .camera-button-pressed { background: #edf3fc; opacity: .85; }
+
+.scan-brand { padding: 40rpx 36rpx 0; }
+.scan-brand .title { font-size: 38rpx; margin-bottom: 12rpx; color: #24354c; }

@@ -1,0 +1,32 @@
+/* 全局样式入口；顺序对应基础变量、布局、组件及业务样式。 */
+@import "./styles/tokens.css";
+@import "./styles/layout.css";
+@import "./styles/panels.css";
+@import "./styles/filters.css";
+@import "./styles/element-plus.css";
+@import "./styles/utilities.css";
+@import "./styles/console.css";
+
+@media (max-width: 1024px) {
+  .chart-grid,
+  .ai-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .console-topbar,
+  .console-sidebar,
+  .navigation-backdrop,
+  .page-head,
+  .filter-panel,
+  .filter-form,
+  .table-pager {
+    display: none !important;
+  }
+
+  .console-main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}

@@ -1,0 +1,45 @@
+<view class="card">
+  <view class="title">材料信息</view>
+  <view class="muted">材料 ID：{{ingotId}}</view>
+  <view class="row">
+    <picker mode="selector" range="{{processes}}" range-key="label" value="{{processIndex}}" bindchange="onProcessChange">
+      <view class="picker">工艺：{{processes[processIndex].label}} ▾</view>
+    </picker>
+  </view>
+  <button class="btn-primary" loading="{{bindBusy}}" bindtap="bindMaterial">绑定材料</button>
+</view>
+
+<view class="card" wx:if="{{binding}}">
+  <view class="title">绑定结果</view>
+  <view class="kv">材料编号：{{binding.material_code}}</view>
+  <view class="kv">委外订单：{{binding.order_code}}</view>
+  <view class="kv" wx:if="{{binding.production_order_code}}">生产订单：{{binding.production_order_code}}</view>
+  <view class="kv" wx:if="{{binding.operation}}">当前工序：{{binding.operation.process}}（第 {{binding.operation.sequence}} 步）</view>
+  <view class="kv">加工厂：{{binding.factory || '请先在订单工序填写加工厂'}}</view>
+</view>
+
+<view class="card" wx:if="{{binding}}">
+  <view class="title">加工照片（{{photos.length}}/8）</view>
+  <view class="photo-grid">
+    <view class="photo-item" wx:for="{{photos}}" wx:key="index">
+      <image src="{{item}}" mode="aspectFill" class="photo" />
+      <view class="photo-del" catchtap="removePhoto" data-index="{{index}}">×</view>
+    </view>
+    <view class="photo-add" bindtap="choosePhotos" wx:if="{{photos.length < 8}}">＋</view>
+  </view>
+  <button class="btn-primary" loading="{{uploadBusy}}" disabled="{{!photos.length}}" bindtap="uploadAll">上传</button>
+  <view class="muted tip">逐张上传，每张生成一条采集记录，单张不超过 10MB。</view>
+</view>
+
+<view class="card" wx:for="{{results}}" wx:key="index" wx:if="{{results.length}}">
+  <block wx:if="{{item.ok}}">
+    <view class="title">记录 {{item.capture.id}}</view>
+    <view class="kv">状态：{{item.capture.statusText}}</view>
+    <view class="kv muted">模式：{{item.capture.mode}} ｜ 工艺：{{item.capture.process}} 第 {{item.capture.process_pass}} 次</view>
+    <button class="btn-plain" size="mini" data-id="{{item.capture.id}}" loading="{{recognizeBusyId === item.capture.id}}" bindtap="recognize" wx:if="{{!item.capture.archived_at}}">AI 识别</button>
+  </block>
+  <block wx:else>
+    <view class="title fail">上传失败</view>
+    <view class="kv">{{item.error}}</view>
+  </block>
+</view>

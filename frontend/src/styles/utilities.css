@@ -1,0 +1,112 @@
+/* ==========================================================================
+   9. 业务详情分节标题与状态点
+   ========================================================================== */
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: #1f2329;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ai-pulse-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+  animation: subtle-pulse 1.6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.ai-pulse-dot.is-done {
+  background: #16a34a;
+  animation: none;
+}
+
+.ai-pulse-dot.is-error {
+  background: #dc2626;
+  animation: none;
+}
+
+@keyframes subtle-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ==========================================================================
+   10. 响应式适配
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .console-company-badge span {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .console-mobile-toggle {
+    display: inline-flex !important;
+  }
+
+  .console-sidebar {
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease, visibility 0.2s ease;
+    box-shadow: 4px 0 16px rgba(31, 35, 41, 0.12);
+  }
+
+  .console-sidebar.is-open {
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  .console-body.has-sidebar .console-main {
+    margin-left: 0;
+  }
+
+  .navigation-backdrop {
+    display: block;
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    z-index: 890;
+    border: 0;
+    background: rgba(31, 35, 41, 0.4);
+    cursor: pointer;
+  }
+
+  .console-main {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .console-topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .console-topbar-left {
+    gap: 6px;
+  }
+
+  .console-brand-text,
+  .console-company-badge,
+  .console-account-button > span > span {
+    display: none;
+  }
+
+  .console-module-pill {
+    padding: 0 8px;
+  }
+
+  .console-topbar-actions {
+    gap: 4px;
+  }
+}

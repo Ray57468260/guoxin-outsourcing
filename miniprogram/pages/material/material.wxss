@@ -1,0 +1,41 @@
+.title { font-size: 32rpx; font-weight: 600; margin-bottom: 20rpx; }
+.kv { margin: 16rpx 0; line-height: 1.5; }
+.tip { margin: 18rpx 0; line-height: 1.6; }
+.error { color: #c63535; margin: 14rpx 0; line-height: 1.5; word-break: break-all; }
+.small { font-size: 22rpx; }
+.photo-grid { display: flex; flex-wrap: wrap; gap: 18rpx; }
+.photo-item { width: 185rpx; }
+.photo-item-failed { width: 100%; }
+.photo-item-failed .remove { margin-left: 0; }
+.photo-failure { padding: 20rpx; margin: 14rpx 0; border-radius: 12rpx; background: #fff3f0; color: #a62d24; font-size: 26rpx; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.failure-title { font-weight: 600; margin-bottom: 8rpx; }
+.photo { width: 185rpx; height: 185rpx; border-radius: 12rpx; }
+.photo-passed { color: #23834a; font-size: 24rpx; margin: 12rpx 0; line-height: 1.5; }
+.remove { display: block; margin: 8rpx auto; }
+.btn-plain, .btn-primary { margin-top: 18rpx; border-radius: 40rpx; }
+.chosen-process { background: #eaf2ff; color: #1759b5; padding: 24rpx; border-radius: 12rpx; margin: 18rpx 0; font-size: 34rpx; font-weight: 600; }
+.process-screen { min-height: 100vh; padding: 36rpx 32rpx 24rpx; padding-bottom: calc(24rpx + env(safe-area-inset-bottom)); box-sizing: border-box; background: #f3f5f8; }
+.process-intro { padding: 0 4rpx; }
+.process-eyebrow { color: #62728a; font-size: 22rpx; letter-spacing: 3rpx; margin-bottom: 10rpx; }
+.process-heading { color: #15243b; font-size: 44rpx; font-weight: 600; line-height: 1.35; }
+.process-subtitle { color: #738096; font-size: 24rpx; margin-top: 12rpx; line-height: 1.5; }
+.material-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10rpx 18rpx; padding: 22rpx 0 26rpx; line-height: 1.5; }
+.material-caption { color: #738096; font-size: 22rpx; flex-shrink: 0; }
+.material-code { color: #33465f; font-size: 25rpx; font-weight: 500; overflow-wrap: anywhere; }
+.process-section-label { display: flex; justify-content: space-between; margin: 8rpx 4rpx 18rpx; color: #738096; font-size: 22rpx; }
+.process-list { overflow: hidden; background: #fff; border-radius: 24rpx; box-shadow: 0 6rpx 24rpx rgba(25, 48, 77, .04); }
+.process-screen .process-option { display: flex; align-items: center; width: 100%; max-width: none; min-height: 132rpx; box-sizing: border-box; padding: 22rpx 26rpx; margin: 0; text-align: left; background: #fff; border: 0; border-bottom: 1rpx solid #edf0f4; border-radius: 0; white-space: normal; line-height: 1.4; font-weight: 400; }
+.process-screen .process-option:last-child { border-bottom: 0; }
+.process-screen .process-option::after, .process-screen .process-back::after { border: 0; }
+.process-number { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 64rpx; height: 64rpx; margin-right: 24rpx; border-radius: 18rpx; background: #edf4ff; color: #2866bf; font-size: 25rpx; font-weight: 600; }
+.process-content { flex: 1; min-width: 0; }
+.process-name { color: #24354c; font-size: 31rpx; font-weight: 500; }
+.process-factory { color: #7a8798; margin-top: 8rpx; font-size: 24rpx; overflow-wrap: anywhere; }
+.process-chevron { color: #9aabc1; margin-left: 20rpx; font-size: 40rpx; font-weight: 400; }
+.process-unavailable { margin-top: 8rpx; color: #947147; font-size: 22rpx; }
+.process-screen .process-option-disabled { background: #f9fafb; }
+.process-screen .process-option-disabled .process-name, .process-screen .process-option-disabled .process-number { color: #9aa4b1; }
+.process-screen .process-option-disabled .process-number { background: #eef0f3; }
+.process-screen .process-option-active { background: #eaf2ff; }
+.process-screen .process-back { width: 100%; max-width: none; margin: 22rpx 0 0; padding: 18rpx; border: 0; border-radius: 18rpx; background: transparent; color: #65758c; font-size: 26rpx; font-weight: 400; line-height: 1.5; }
+.process-empty { padding: 32rpx 4rpx; color: #738096; font-size: 26rpx; }

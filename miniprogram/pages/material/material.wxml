@@ -1,0 +1,33 @@
+<view class="card">
+  <view class="title">加工拍照上报</view>
+  <view class="company-name">国芯超高纯（江苏）材料有限公司</view>
+  <view wx:if="{{loading}}" class="tip">正在读取当前工序…</view>
+  <view wx:if="{{material}}">
+    <view class="kv">材料：{{material.material_code}}</view>
+    <view class="kv" wx:if="{{material.piece_code}}">扫码标签：{{material.piece_code}}（按本次加工整批上报）</view>
+    <view wx:if="{{material.completed}}" class="chosen-process">全部工序已完成，无需继续上报。</view>
+    <view wx:elif="{{selected}}">
+      <view class="chosen-process">当前工序：{{selected.label}}</view>
+      <view class="kv">加工厂：{{selected.factory || '未分派'}}</view>
+      <view class="error" wx:if="{{selected.unavailable_reason}}">{{selected.unavailable_reason}}</view>
+    </view>
+    <view wx:else class="tip">暂无可上报工序，请联系管理员。</view>
+  </view>
+  <view wx:if="{{error}}" class="error">{{error}}</view>
+  <button class="btn-plain" bindtap="loadMaterial" disabled="{{uploadBusy || loading}}">刷新当前工序</button>
+</view>
+<view class="card" wx:if="{{(selected && !material.completed) || photos.length}}">
+  <view class="title">现场照片（{{photos.length}}/8）</view>
+  <view class="photo-grid">
+    <view class="photo-item {{item.error ? 'photo-item-failed' : ''}}" wx:for="{{photos}}" wx:key="submissionId">
+      <image class="photo" src="{{item.path}}" mode="aspectFill" data-path="{{item.path}}" bindtap="previewPhoto" />
+      <button class="remove" size="mini" data-id="{{item.submissionId}}" bindtap="removePhoto" disabled="{{uploadBusy || loading}}">移除</button>
+      <view class="photo-failure" wx:if="{{item.error}}"><text selectable="{{true}}">{{item.error}}</text></view>
+    </view>
+  </view>
+  <button class="btn-plain" bindtap="choosePhotos" disabled="{{uploadBusy || loading || blocked || !selected.available || photos.length >= 8}}">拍照或选择相册</button>
+  <view class="tip">本次加工多少就拍多少。请拍清记录单上的根数、工艺参数和重量；同一次加工的照片一起提交，无需选择批次或填写数量。</view>
+  <button class="btn-primary" bindtap="uploadAll" loading="{{uploadBusy}}" disabled="{{uploadBusy || loading || blocked || !selected.available || !canSubmit}}">{{uploadBusy ? '正在提交，请勿退出' : '提交照片 / 重试失败照片'}}</button>
+</view>
+<view class="card" wx:if="{{results.length}}"><view class="title">提交结果</view><view wx:for="{{results}}" wx:key="index" class="kv {{item.ok ? '' : 'error'}}">{{index + 1}}. {{item.label}}</view></view>
+<view class="card"><button class="btn-plain" bindtap="goHome" disabled="{{uploadBusy}}">返回扫码首页</button></view>

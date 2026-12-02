@@ -1,0 +1,2 @@
+@import "./admin-base.wxss";
+@import "./admin-review.wxss";

@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ report.title }}</title>
+<style>body{font:14px 'Microsoft YaHei',sans-serif;margin:30px;color:#111}header{display:flex;justify-content:space-between;gap:20px}h1{text-align:center;font-size:24px;margin:28px 0}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{border:1px solid #222;padding:12px;text-align:center;overflow-wrap:anywhere}th{background:#f3f5f7;font-weight:500}td.photos-cell{padding:12px;text-align:left}.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.photo-item{margin:0;padding:6px;border:1px solid #cbd5e1;border-radius:4px;background:#fff;text-align:center;break-inside:avoid}.photo-item a{display:block;text-decoration:none;color:inherit}.photo-item img{display:block;width:100%;height:125px;object-fit:contain;background:#f8fafc}.photo-item figcaption{margin-top:6px;font-size:12px;color:#334155}small,.note{color:#555;line-height:1.7}.sign{display:flex;justify-content:space-around;margin:26px}button{padding:8px 20px;border-radius:20px;border:1px solid #aaa;background:white;cursor:pointer}@page{size:A4 landscape;margin:12mm}@media print{body{margin:0;font-size:11px}button{display:none}th,td{padding:8px}h1{margin:15px}tr{break-inside:avoid}.photo-item img{height:105px}}</style></head><body>
+<button onclick="window.print()">打印 / 保存为 PDF</button>
+<header><h3>{{ report.company }}</h3><p>表单编号：{{ report.form_code }}</p></header><h1>{{ report.title }}</h1>
+<p>材料编号：{{ report.material_code }}　委外订单：{{ report.outsourcing_order }}　{{ report.operation.label }}{% if report.is_demo %}　（模拟材料）{% endif %}</p>
+<p class="note">{% if report.saved %}已自动入库{% else %}历史照片预览{% endif %} · {% if report.missing_fields %}待补齐：{{ report.missing_fields|join:"、" }}{% else %}主要记录字段已齐全{% endif %}</p>
+{% if report.batches %}{% include "outsourcing/processing_batches.html" %}{% else %}
+<table><colgroup><col style="width:15%"><col style="width:20%"><col style="width:30%"><col style="width:15%"><col style="width:20%"></colgroup>
+<tr><th rowspan="4">加工信息</th><th>拉拔单位</th><td colspan="3">{{ report.factory|default:"未记录" }}</td></tr>
+<tr><th>拉拔设备</th><td>{{ report.requirements.equipment|default:"未配置" }}</td><th>拉拔日期</th><td>{{ report.processing_date|default:"未记录" }}</td></tr>
+<tr><th>原料炉号</th><td>{{ report.furnace }}</td><th>拉拔前规格（mm）</th><td>{{ report.before_spec|default:"未记录" }}<br><small>{{ report.before_source }}</small></td></tr>
+<tr><th>目标成品规格（mm）</th><td>{{ report.requirements.output_spec|default:"未配置" }}</td><th>拉拔后实测规格（mm）</th><td>{{ report.after_spec|default:"尺寸不完整" }}</td></tr>
+<tr><th>工序名称</th><th>工艺要求</th><th colspan="2">跟踪记录</th><th>备注</th></tr>
+<tr><td>拉拔工艺</td><td>变形量（断面缩减率）</td><td colspan="2">{% if report.deformation_percent != None %}{{ report.deformation_percent }}%{% else %}未计算{% endif %}</td><td>{{ report.deformation_basis }}</td></tr>
+{% if report.requirements.quantity or report.requirements.surface_requirement %}<tr><th>其他工序要求</th><th>数量要求</th><td>{{ report.requirements.quantity|default:"未配置" }} {{ report.requirements.quantity_unit }}</td><th>表面质量要求</th><td>{{ report.requirements.surface_requirement|default:"未配置" }}</td></tr>{% endif %}
+{% include "outsourcing/report_fields.html" %}
+<tr><th>附件图片</th><td colspan="4" class="photos-cell">{% if report.photos %}<div class="photo-grid">{% for photo in report.photos %}<figure class="photo-item"><a href="{{ photo.src }}" target="_blank" rel="noopener"><img src="{{ photo.src }}" alt="附件图片 {{ photo.index }}"></a><figcaption>图片 {{ photo.index }} · {{ photo.status_label }}</figcaption></figure>{% endfor %}</div>{% else %}<span class="note">暂无附件图片</span>{% endif %}</td></tr></table>{% endif %}
+{% if report.reference_deformation_percent != None %}<p class="note">按计划输入规格计算的参考值：{{ report.reference_deformation_percent }}%，未作为实测变形量录入。</p>{% endif %}
+<p class="note">{{ report.formula }}。矩形 A=宽×厚；实心圆 A=πd²/4。不能用单边尺寸变化率代替断面缩减率。<a href="{{ report.formula_source }}">公式依据：NPTEL 金属成形课程</a></p>
+<div class="sign"><span>SQE人员：________________</span><span>确认人：________________</span></div>
+<p class="note">本表自动汇总，不代签、不自动判定合格。照片 {{ report.photo_count }} 张；记录更新时间：{{ report.updated_at|default:report.generated_at }}。工艺要求来自上传时快照（无照片时为当前配置）。</p>
+</body></html>

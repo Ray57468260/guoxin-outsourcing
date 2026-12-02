@@ -1,0 +1,30 @@
+<view class="admin-screen">
+  <view class="error-banner" wx:if="{{error}}"><view class="error-text">{{error}}</view></view>
+  <block wx:if="{{state}}">
+    <view class="panel">
+      <view class="section-title">{{state.material_code}}</view>
+      <view class="section-caption">当前已完成 {{state.completed_steps}} / {{state.route.length}} 道工序</view>
+      <view class="form-group"><view class="form-label"><text class="required-mark">*</text>调整后的进度</view>
+        <picker range="{{choices}}" value="{{target}}" bindchange="targetChange" disabled="{{busy}}"><view class="picker-value">{{choices[target]}}<text class="picker-arrow">▾</text></view></picker>
+      </view>
+      <view class="form-group" wx:if="{{target < state.completed_steps}}"><view class="form-label"><text class="required-mark">*</text>回撤后材料当前重量（kg）</view>
+        <input class="form-input" type="digit" value="{{weight}}" data-key="weight" bindinput="input" placeholder="未记录时请核实填写" disabled="{{busy}}" />
+        <view class="section-caption">有实际记录时，须与目标工序产出一致；起点使用出厂重量。</view>
+      </view>
+      <view class="form-group"><view class="form-label"><text class="required-mark">*</text>调整原因</view><input class="form-input" value="{{reason}}" data-key="reason" bindinput="input" maxlength="500" placeholder="例如：回撤到首道重新验证上报流程" disabled="{{busy}}" /></view>
+    </view>
+    <view class="panel" wx:for="{{rows}}" wx:key="sequence">
+      <view class="section-title">{{item.label}}</view>
+      <view class="form-group"><view class="form-label"><text class="required-mark">*</text>实际加工日期</view>
+        <picker mode="date" value="{{item.performed_at || maxDate}}" end="{{maxDate}}" data-index="{{index}}" data-key="performed_at" bindchange="rowInput" disabled="{{busy}}"><view class="picker-value">{{item.performed_at || '请选择日期'}}<text class="picker-arrow">▾</text></view></picker>
+      </view>
+      <view class="form-group"><view class="form-label"><text class="required-mark">*</text>实际产出重量（kg）</view><input class="form-input" type="digit" value="{{item.output_weight}}" data-index="{{index}}" data-key="output_weight" bindinput="rowInput" disabled="{{busy}}" /></view>
+    </view>
+    <view class="panel">
+      <view class="error-banner" wx:if="{{error}}"><view class="error-text">{{error}}</view></view>
+      <button class="admin-button btn-primary btn-block" bindtap="save" loading="{{busy}}" disabled="{{busy || target === state.completed_steps}}">确认调整进度</button>
+      <button class="admin-button btn-secondary btn-block" bindtap="back" disabled="{{busy}}">返回</button>
+    </view>
+    <view class="panel" wx:if="{{history.length}}"><view class="section-title">最近调整记录</view><view class="field-item" wx:for="{{history}}" wx:key="index"><view>{{item.date}} · {{item.actor}} · {{item.from}} → {{item.to}} 道</view><view class="section-caption">{{item.reason}}</view></view></view>
+  </block>
+</view>

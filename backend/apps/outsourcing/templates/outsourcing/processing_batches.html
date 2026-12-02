@@ -1,0 +1,9 @@
+<p>已完成 {{ report.batch_progress.completed_quantity }} / {{ report.batch_progress.target_quantity }} 根；按实际加工记录汇总。</p>
+{% for batch in report.batches %}
+<h3>{{ batch.code }} · {{ batch.quantity }} 根</h3>
+<table><tr><th>加工厂</th><th>加工时间</th><th>投入 / 产出（kg）</th><th>核对人</th></tr>
+<tr><td>{{ batch.factory }}</td><td>{{ batch.performed_at }}</td><td>{{ batch.input_weight|default_if_none:"未记录" }} / {{ batch.output_weight|default_if_none:"未记录" }}</td><td>{{ batch.operator }}</td></tr></table>
+<p>{{ batch.member_scope }}</p>
+<table>{% for field in batch.parameters %}<tr><th>{{ field.label }}</th><td>{{ field.value }}</td></tr>{% endfor %}</table>
+<div class="photo-grid">{% for photo in batch.photos %}<figure class="photo-item"><img src="{{ photo.src }}" alt="{{ batch.code }}加工照片"><figcaption>{{ batch.code }} · 图片 {{ photo.index }}</figcaption></figure>{% endfor %}</div>
+{% endfor %}

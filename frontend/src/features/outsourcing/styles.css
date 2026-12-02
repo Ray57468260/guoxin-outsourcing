@@ -1,0 +1,239 @@
+/* ==========================================================================
+   委外加工管理模块样式
+   ========================================================================== */
+
+.os-page {
+  min-height: 320px;
+}
+
+.os-muted {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.os-warning {
+  color: #d97706 !important;
+  font-weight: 600;
+}
+
+.os-demo-alert {
+  margin-bottom: 14px;
+}
+
+.os-scope-card {
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.os-scope-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 12px 16px;
+}
+
+.os-scope-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  min-width: 0;
+}
+
+.os-order-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.os-order-select-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #1f2329;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.os-order-select-label .el-icon {
+  color: var(--brand);
+  font-size: 15px;
+}
+
+.os-order-select .el-select {
+  width: 340px;
+}
+
+.os-scope-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.os-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.os-card-head > strong {
+  color: #1f2329;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.os-execution-card {
+  margin-bottom: 16px;
+}
+
+.os-execution-card .console-section-nav {
+  margin-bottom: 12px;
+}
+
+.os-filter-panel {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.5fr) minmax(180px, 1fr) minmax(160px, 1fr) auto;
+  gap: 12px 14px;
+  align-items: end;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f7f8fa;
+}
+
+.os-filter-panel.is-compact {
+  align-items: center;
+  padding: 10px 12px;
+  gap: 10px 12px;
+}
+
+.os-filter-panel.is-compact > .el-input,
+.os-filter-panel.is-compact > .el-select {
+  width: 100% !important;
+}
+
+.os-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.os-filter-field label {
+  color: #4e5969;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.os-filter-field .el-input,
+.os-filter-field .el-select {
+  width: 100% !important;
+}
+
+.os-filter-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.os-table-sub {
+  margin-top: 2px;
+  color: #86909c;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.os-execution-detail {
+  padding: 12px 16px;
+}
+
+.os-execution-card .el-progress {
+  margin: 6px 2px 2px;
+}
+
+.os-chart-note {
+  margin: 0 0 10px;
+  color: #86909c;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.os-section {
+  margin-top: 16px;
+}
+
+.os-analysis-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.os-analysis-grid > .el-card {
+  min-width: 0;
+  border: 1px solid var(--line) !important;
+}
+
+.os-assign-form .el-select {
+  width: 100%;
+}
+
+.os-assign-hint {
+  margin: 0 0 14px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f7f8fa;
+  color: #4e5969;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+@media (max-width: 1100px) {
+  .os-analysis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .os-filter-panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .os-scope-bar,
+  .os-order-select {
+    align-items: stretch;
+  }
+
+  .os-order-select {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .os-order-select .el-select {
+    width: 100%;
+  }
+
+  .os-scope-actions {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .os-filter-panel {
+    grid-template-columns: 1fr;
+  }
+}

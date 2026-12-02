@@ -1,0 +1,19 @@
+<view wx:if="{{successMessage}}" class="card upload-success"><view class="title">✓ 照片上传成功</view><view>{{successMessage}}</view></view>
+<view class="scan-brand"><view class="title">加工拍照记录</view><view class="company-name">国芯超高纯（江苏）材料有限公司</view></view>
+<view class="scan-home">
+  <button class="camera-button" bindtap="scanCode" hover-class="camera-button-pressed" aria-label="扫描材料二维码，开始拍照">
+    <view class="camera-circle" aria-hidden="true">
+      <view class="camera-top"></view>
+      <view class="camera-body"><view class="camera-lens"></view><view class="camera-flash"></view></view>
+    </view>
+    <view class="camera-label">扫码拍照</view>
+  </button>
+</view>
+<view class="card" wx:if="{{!fixedServer}}">
+  <view class="title">开发测试服务器</view>
+  <input class="server-input" placeholder="例如 http://192.168.1.10:8000" value="{{serverUrl}}" bindinput="onServerInput" />
+  <button class="btn-plain" size="mini" bindtap="saveServer">保存地址</button>
+  <view class="muted tip">仅开发测试时填写，手机须能访问该地址；正式发布由开发者固定HTTPS服务器。扫码不会切换服务器。</view>
+</view>
+
+<view class="card"><button class="btn-plain admin-entry" bindtap="openAdmin">管理员登录 / 加工管理</button></view>

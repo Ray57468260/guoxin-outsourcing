@@ -1,0 +1,12 @@
+{
+  "pages": ["pages/scan/scan", "pages/material/material", "pages/upload/upload", "pages/admin/admin", "pages/process-edit/process-edit", "pages/progress/progress"],
+  "window": {
+    "navigationBarBackgroundColor": "#1f6feb",
+    "navigationBarTitleText": "委外扫码上传",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f6f8"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

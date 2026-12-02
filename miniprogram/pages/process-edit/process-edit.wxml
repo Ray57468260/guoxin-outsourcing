@@ -1,0 +1,61 @@
+<view class="admin-screen">
+  <view class="error-banner" wx:if="{{error}}"><view class="error-text">{{error}}</view></view>
+  <view wx:if="{{!detail}}" class="panel">{{busy ? '正在加载加工资料…' : '请返回后重新打开加工资料。'}}</view>
+  <block wx:if="{{detail}}">
+    <view class="panel edit-header-panel">
+      <view class="edit-header-main">
+        <view class="section-title">{{detail.material_code}} · {{detail.label}}</view>
+        <view class="section-caption">{{detail.order_code}} · {{detail.factory || '未分派'}}</view>
+      </view>
+      <checkbox-group wx:if="{{!detail.actual_completed}}" bindchange="actualChange">
+        <label class="confirm-check-row"><checkbox value="actual" checked="{{form.actual_completed}}" disabled="{{busy}}" color="#1f6feb" />补录实际加工（保存后完成本次加工）</label>
+      </checkbox-group>
+    </view>
+
+    <view wx:if="{{form.actual_completed}}" class="panel">
+      <view class="form-group">
+        <view class="form-label"><text class="required-mark">*</text>实际加工日期</view>
+        <picker mode="date" value="{{form.performed_at || maxDate}}" end="{{maxDate}}" data-key="performed_at" bindchange="input" disabled="{{busy}}">
+          <view class="picker-value">{{form.performed_at || '请选择日期'}}<text class="picker-arrow">▾</text></view>
+        </picker>
+      </view>
+      <view class="form-group"><view class="form-label">操作人员</view><input class="form-input" value="{{form.operator}}" data-key="operator" bindinput="input" maxlength="80" placeholder="未记录可留空" disabled="{{busy}}" /></view>
+      <view class="form-group"><view class="form-label">投入重量（kg）</view><input class="form-input" type="digit" value="{{form.input_weight}}" data-key="input_weight" bindinput="input" placeholder="未记录可留空" disabled="{{busy}}" /></view>
+      <view class="form-group"><view class="form-label"><text wx:if="{{!detail.actual_completed}}" class="required-mark">*</text>产出重量（kg）</view><input class="form-input" type="digit" value="{{form.output_weight}}" data-key="output_weight" bindinput="input" placeholder="未记录可留空" disabled="{{busy}}" /></view>
+      <view class="form-group"><view class="form-label">损耗（kg）</view><view>{{loss}}</view></view>
+      <view class="form-group"><view class="form-label">加工备注</view><textarea class="form-input edit-note" value="{{form.note}}" data-key="note" bindinput="input" maxlength="500" placeholder="未记录可留空" disabled="{{busy}}" /></view>
+      <view class="comparison-heading"><view class="comparison-heading-cell">保存前数值</view><view class="comparison-heading-cell verified-heading">修改后数值</view></view>
+      <view class="field-item" wx:for="{{fields}}" wx:key="key">
+        <view class="field-label">{{item.label}}</view>
+        <view class="comparison-row">
+          <view class="recognized-cell">{{item.key === 'section_shape' ? (item.original === 'round' ? '圆形' : item.original === 'rectangle' ? '矩形' : '未记录') : (item.original === '' ? '未记录' : item.original)}}</view>
+          <view class="verified-cell">
+            <picker wx:if="{{item.key === 'section_shape'}}" range="{{shapes}}" value="{{item.shapeIndex}}" data-index="{{index}}" bindchange="shapeChange" disabled="{{busy}}"><view class="picker-value">{{shapes[item.shapeIndex]}}<text class="picker-arrow">▾</text></view></picker>
+            <input wx:else class="form-input review-input" value="{{item.value}}" data-index="{{index}}" bindinput="fieldInput" maxlength="1000" placeholder="未记录可留空" disabled="{{busy}}" />
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="panel">
+      <view class="section-title">加工照片</view>
+      <block wx:for="{{photos}}" wx:key="id">
+        <view wx:if="{{!item.removed}}" class="photo-record">
+          <image wx:if="{{item.path}}" class="photo-preview" src="{{item.path}}" mode="aspectFit" data-path="{{item.path}}" bindtap="preview" />
+          <view wx:else class="section-caption">{{item.error || '正在加载原图…'}}</view>
+          <view class="photo-record-head"><text>{{item.label}}</text><button class="toolbar-btn" data-index="{{index}}" bindtap="togglePhoto" disabled="{{busy}}">移除</button></view>
+        </view>
+      </block>
+      <view wx:for="{{additions}}" wx:key="path" class="photo-record">
+        <image class="photo-preview" src="{{item.path}}" mode="aspectFit" data-path="{{item.path}}" bindtap="preview" />
+        <view class="photo-record-head"><text>待补充图片</text><button class="toolbar-btn" data-index="{{index}}" bindtap="removeAddition" disabled="{{busy}}">取消补充</button></view>
+      </view>
+      <button class="admin-button btn-secondary btn-block" bindtap="choosePhotos" disabled="{{busy || additions.length >= 8}}">拍照 / 从相册补图</button>
+    </view>
+    <view class="panel">
+      <view class="error-banner" wx:if="{{error}}"><view class="error-text">{{error}}</view></view>
+      <button class="admin-button btn-primary btn-block" bindtap="save" loading="{{busy}}" disabled="{{busy}}">{{!detail.actual_completed && form.actual_completed ? '保存并完成本次加工' : '保存修改'}}</button>
+      <button class="admin-button btn-secondary btn-block" bindtap="back" disabled="{{busy}}">取消</button>
+    </view>
+  </block>
+</view>

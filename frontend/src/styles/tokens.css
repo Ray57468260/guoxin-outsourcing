@@ -1,0 +1,88 @@
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-subtle: #f7f8fa;
+  --text: #1f2329;
+  --text-secondary: #4e5969;
+  --muted: #86909c;
+  --app-muted: #86909c;
+  --line: #e5e6eb;
+  --app-line: #e5e6eb;
+  --line-subtle: #f2f3f5;
+  --line-strong: #c9cdd4;
+  --brand: #1677ff;
+  --brand-light: #4096ff;
+  --brand-soft: #e8f3ff;
+  --header-height: 52px;
+  --sidebar-width: 208px;
+  --radius-card: 8px;
+  --radius-control: 6px;
+  --shadow-xs: 0 1px 2px rgba(31, 35, 41, 0.03);
+  --shadow-sm: 0 1px 2px rgba(31, 35, 41, 0.04);
+  --shadow-md: 0 4px 12px rgba(31, 35, 41, 0.06);
+
+  /* Element Plus 企业级设计变量 */
+  --el-color-primary: #1677ff;
+  --el-color-primary-light-3: #4096ff;
+  --el-color-primary-light-5: #69b1ff;
+  --el-color-primary-light-7: #91caff;
+  --el-color-primary-light-8: #bae0ff;
+  --el-color-primary-light-9: #e8f3ff;
+  --el-color-primary-dark-2: #0958d9;
+  --el-color-success: #16a34a;
+  --el-color-success-light-8: #dcfce7;
+  --el-color-success-light-9: #f0fdf4;
+  --el-color-warning: #d97706;
+  --el-color-warning-light-8: #fef3c7;
+  --el-color-warning-light-9: #fffbeb;
+  --el-color-danger: #dc2626;
+  --el-color-danger-light-8: #fee2e2;
+  --el-color-danger-light-9: #fef2f2;
+  --el-color-error: #dc2626;
+  --el-color-info: #64748b;
+  --el-color-info-light-8: #e2e8f0;
+  --el-color-info-light-9: #f7f8fa;
+
+  --el-border-radius-base: 6px;
+  --el-border-radius-small: 4px;
+  --el-border-radius-round: 6px;
+  --el-component-size-small: 30px;
+  --el-component-size: 34px;
+  --el-component-size-large: 38px;
+
+  --el-border-color: #d0d5dd;
+  --el-border-color-light: #e5e6eb;
+  --el-border-color-lighter: #ebeef5;
+  --el-border-color-extra-light: #f2f3f5;
+  --el-border-color-hover: #98a2b3;
+  --el-fill-color-blank: #ffffff;
+  --el-fill-color-light: #f2f3f5;
+  --el-fill-color-lighter: #f7f8fa;
+  --el-text-color-primary: #1f2329;
+  --el-text-color-regular: #4e5969;
+  --el-text-color-secondary: #86909c;
+  --el-text-color-placeholder: #98a2b3;
+  --el-font-size-small: 13px;
+  --el-font-size-base: 13.5px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
