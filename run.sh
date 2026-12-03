@@ -90,13 +90,7 @@ if ! guoxin_wait_web; then
 fi
 
 echo "[5/5] 重启 Nginx..."
-if [[ "$(id -u)" -eq 0 ]]; then
-  bash "$ROOT/tools/start_nginx.sh"
-elif command -v sudo >/dev/null 2>&1; then
-  sudo bash "$ROOT/tools/start_nginx.sh" || echo "警告：Nginx 重启失败，可手动执行 sudo bash tools/start_nginx.sh。" >&2
-else
-  bash "$ROOT/tools/start_nginx.sh" || echo "警告：Nginx 重启失败，请使用 root 权限执行 bash tools/start_nginx.sh。" >&2
-fi
+bash "$ROOT/tools/start_nginx.sh"
 
 if [[ "$scheduler_was_running" == 1 ]]; then
   echo "检测到 Celery 调度进程在运行，正在同步重启..."

@@ -45,7 +45,7 @@ install_nginx() {
 }
 
 write_config() {
-  mkdir -p "$NGINX_DIR/logs"
+  mkdir -p "$NGINX_DIR/logs" "$NGINX_DIR/tmp"
   cat >"$NGINX_CONF" <<EOF
 worker_processes 1;
 error_log $NGINX_DIR/logs/error.log;
@@ -57,6 +57,11 @@ http {
     include /etc/nginx/mime.types;
     default_type application/octet-stream;
     access_log $NGINX_DIR/logs/access.log;
+    client_body_temp_path $NGINX_DIR/tmp/client_body;
+    proxy_temp_path $NGINX_DIR/tmp/proxy;
+    fastcgi_temp_path $NGINX_DIR/tmp/fastcgi;
+    uwsgi_temp_path $NGINX_DIR/tmp/uwsgi;
+    scgi_temp_path $NGINX_DIR/tmp/scgi;
     client_max_body_size 60m;
     server {
         listen 0.0.0.0:80;
