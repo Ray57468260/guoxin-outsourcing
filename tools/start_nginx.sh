@@ -18,7 +18,16 @@ install_nginx() {
     return 0
   fi
   echo "正在安装 Nginx..."
-  if command -v apt-get >/dev/null 2>&1; then
+  if command -v dnf >/dev/null 2>&1; then
+    if [[ "$(id -u)" -eq 0 ]]; then
+      dnf install -y nginx
+    elif command -v sudo >/dev/null 2>&1; then
+      sudo dnf install -y nginx
+    else
+      echo "需要 root 权限安装 nginx。请执行：sudo dnf install -y nginx" >&2
+      return 1
+    fi
+  elif command -v apt-get >/dev/null 2>&1; then
     if [[ "$(id -u)" -eq 0 ]]; then
       DEBIAN_FRONTEND=noninteractive apt-get update
       DEBIAN_FRONTEND=noninteractive apt-get install -y nginx

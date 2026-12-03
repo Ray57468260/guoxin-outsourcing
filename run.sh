@@ -70,23 +70,32 @@ if guoxin_web_port_open; then
 fi
 
 if [[ "$need_build" == 1 ]]; then
-  echo "[1/4] 构建前端..."
+  echo "[1/5] 构建前端..."
   (cd "$ROOT/frontend" && npm run build)
 else
-  echo "[1/4] 复用已构建的前端产物 frontend/dist..."
+  echo "[1/5] 复用已构建的前端产物 frontend/dist..."
 fi
 
-echo "[2/4] 更新数据库..."
+echo "[2/5] 更新数据库..."
 (cd "$ROOT/backend" && "$APP_PYTHON" manage.py migrate)
 
-echo "[3/4] 确认管理员账号..."
+echo "[3/5] 确认管理员账号..."
 (cd "$ROOT/backend" && "$APP_PYTHON" manage.py ensure_admin)
 
-echo "[4/4] 后台启动本地网站..."
+echo "[4/5] 后台启动本地网站..."
 guoxin_start_bg web "$ROOT/backend" "$APP_PYTHON" manage.py runserver --noreload 127.0.0.1:8001
 if ! guoxin_wait_web; then
   guoxin_stop_bg web
   exit 1
+fi
+
+echo "[5/5] 重启 Nginx..."
+if [[ "$(id -u)" -eq 0 ]]; then
+  bash "$ROOT/tools/start_nginx.sh"
+elif command -v sudo >/dev/null 2>&1; then
+  sudo bash "$ROOT/tools/start_nginx.sh" || echo "警告：Nginx 重启失败，可手动执行 sudo bash tools/start_nginx.sh。" >&2
+else
+  bash "$ROOT/tools/start_nginx.sh" || echo "警告：Nginx 重启失败，请使用 root 权限执行 bash tools/start_nginx.sh。" >&2
 fi
 
 if [[ "$scheduler_was_running" == 1 ]]; then
